@@ -1,0 +1,33 @@
+.current {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.track {
+  height: 10px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 5px, transparent 5px 11px) center / 100% 2px no-repeat;
+}
+
+.strand {
+  height: 100%;
+  border: 1.5px solid var(--yarn-shade);
+  border-radius: 5px;
+  background: var(--yarn);
+}
+
+.remaining {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 719px) {
+  .row {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,31 @@
+.tabs {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .tabs {
+    display: flex;
+    border-bottom: var(--rule);
+  }
+}
+
+.tabs button {
+  flex: 1;
+  min-height: var(--tap);
+  border: 0;
+  background: var(--paper);
+  font-weight: 700;
+}
+
+.tabs button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tabs button:focus-visible {
+  outline-offset: -6px;
+}
+
+.tabs button[aria-pressed='true']:focus-visible {
+  outline-color: var(--paper);
+}

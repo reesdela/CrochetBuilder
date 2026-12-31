@@ -1,0 +1,45 @@
+.controls {
+  display: flex;
+  overflow: hidden;
+  border: var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.controls button {
+  flex: 1 1 auto;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.controls button + button {
+  border-left: 1px solid var(--line-strong);
+}
+
+.controls button:hover {
+  background: var(--mat);
+}
+
+.controls button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.controls button:focus-visible {
+  outline-offset: -5px;
+}
+
+.controls button[aria-pressed='true']:focus-visible {
+  outline-color: var(--paper);
+}
+
+@media (max-width: 719px) {
+  .controls button {
+    padding: 0 8px;
+  }
+}

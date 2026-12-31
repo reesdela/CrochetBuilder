@@ -1,0 +1,7 @@
+/* The mat grid is drawn past the viewBox so it always reaches the edges. */
+.piece {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

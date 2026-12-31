@@ -1,0 +1,80 @@
+.bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px 24px;
+  border-bottom: var(--rule);
+}
+
+.project {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.name {
+  flex: 0 1 260px;
+  min-width: 0;
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-bottom: 2px dashed var(--line-off);
+  background: transparent;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.saveNote {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.history {
+  display: flex;
+  gap: 8px;
+}
+
+.file {
+  display: flex;
+  gap: 4px;
+}
+
+.phoneOnly {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .bar {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+
+  .project {
+    flex: 1 1 0;
+  }
+
+  .name {
+    flex: 1 1 0;
+    font-size: 1.25rem;
+  }
+
+  .saveNote,
+  .bar .desktopOnly {
+    display: none;
+  }
+
+  .phoneOnly {
+    display: block;
+  }
+
+  .bar button {
+    padding: 0 12px;
+  }
+}

@@ -1,0 +1,90 @@
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template:
+    'stage pattern' minmax(250px, 1fr)
+    'controls pattern' auto
+    / minmax(0, 1fr) 340px;
+}
+
+.stage {
+  grid-area: stage;
+  display: grid;
+  min-height: 0;
+}
+
+.controls {
+  grid-area: controls;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 24px;
+  border-top: var(--rule);
+}
+
+/* The panel scrolls inside this box, so a long pattern never pushes the
+   stitch buttons off the screen. */
+.pattern {
+  grid-area: pattern;
+  position: relative;
+  min-height: 0;
+  border-left: var(--rule);
+}
+
+@media (max-width: 959px) {
+  .workspace {
+    grid-template:
+      'stage' minmax(320px, 1fr)
+      'controls' auto
+      'pattern' 320px
+      / minmax(0, 1fr);
+  }
+
+  .pattern {
+    border-left: 0;
+    border-top: var(--rule);
+  }
+}
+
+/* Phone: the tabs swap the model and the pattern in the same space, and the
+   stitch buttons stay at the bottom. */
+@media (max-width: 719px) {
+  .screen {
+    height: 100dvh;
+    min-height: 600px;
+  }
+
+  .workspace {
+    min-height: 0;
+    grid-template:
+      'view' minmax(0, 1fr)
+      'controls' auto
+      / minmax(0, 1fr);
+  }
+
+  .stage,
+  .pattern {
+    grid-area: view;
+  }
+
+  .pattern {
+    border-top: 0;
+  }
+
+  .workspace[data-mobile-view='model'] .pattern,
+  .workspace[data-mobile-view='pattern'] .stage {
+    display: none;
+  }
+
+  .controls {
+    gap: 12px;
+    padding: 14px 16px 20px;
+  }
+}
